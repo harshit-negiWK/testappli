@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: testappli-deployment
+spec:
+  replicas: 1   # only one replica
+  selector:
+    matchLabels:
+      app: testappli
+  template:
+    metadata:
+      labels:
+        app: testappli
+    spec:
+      containers:
+        - name: testappli
+          image: harshit454/testappli:v1   # change if pushing to DockerHub (e.g., harshit/testappli:v1)
+          ports:
+            - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: testappli-service
+spec:
+  selector:
+    app: testappli
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: NodePort   # use LoadBalancer if deploying to cloud
